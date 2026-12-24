@@ -3,20 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mawy Labs — Independent AI Research Lab · Türkmenistan</title>
+<title>Mawy Labs — Independent, Community-Driven AI Research Initiative · Türkmenistan</title>
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="canonical" href="https://mawylabs.com/">
-<meta name="description" content="Mawy Labs is an independent AI research lab building open Turkmen speech recognition, expressive TTS, and compact local models. Makers of Sesim.">
+<meta name="description" content="Mawy Labs is an independent, community-driven AI research initiative for Turkmenistan building open Turkmen speech and language foundations: ASR, expressive TTS, local models, and rights-cleared datasets.">
 <meta name="theme-color" content="#16B8F3">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Mawy Labs">
 <meta property="og:url" content="https://mawylabs.com/">
-<meta property="og:title" content="Mawy Labs — Independent AI Research Lab · Türkmenistan">
-<meta property="og:description" content="Open Turkmen speech recognition, expressive TTS, and compact local models engineered for real speech and modest hardware.">
+<meta property="og:title" content="Mawy Labs — Independent, Community-Driven AI Research Initiative · Türkmenistan">
+<meta property="og:description" content="Open Turkmen speech and language foundations — models, datasets, and tools built with researchers, engineers, and native Turkmen speakers.">
 <meta property="og:image" content="https://mawylabs.com/assets/og-mawylabs.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Mawy Labs — Independent AI Research Lab · Türkmenistan">
-<meta name="twitter:description" content="Open Turkmen speech recognition, expressive TTS, and compact local models.">
+<meta name="twitter:title" content="Mawy Labs — Independent, Community-Driven AI Research Initiative · Türkmenistan">
+<meta name="twitter:description" content="Building open Turkmen speech and language foundations: ASR, expressive TTS, local models, and rights-cleared datasets. Makers of Sesim.">
 <meta name="twitter:image" content="https://mawylabs.com/assets/og-mawylabs.png">
 <style>
   @font-face {
@@ -24,6 +25,7 @@
     src: url('assets/inter.ttf') format('truetype');
     font-weight: 100 900;
     font-style: normal;
+    font-display: swap;
   }
   :root {
     --mawy-blue: #16B8F3;
@@ -33,7 +35,6 @@
     --surface: #FFFFFF;
     --chalk: #E2E8F0;
     --muted: #525866;
-    --sesim-mint: #8FE3B0;
     --mono: 'IBM Plex Mono', 'Noto Sans Mono', 'Liberation Mono', ui-monospace, monospace;
     --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   }
@@ -47,13 +48,15 @@
     line-height: 1.5;
   }
   a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; border-radius: 0; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--deep-mawy); outline-offset: 3px; }
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+  section[id] { scroll-margin-top: 84px; }
 
   /* Header */
   header.nav {
     position: sticky; top: 0; z-index: 20;
-    background: rgba(245, 245, 247, 0.92);
-    backdrop-filter: blur(10px);
+    background: var(--paper);
     border-bottom: 1px solid var(--chalk);
   }
   header.nav .wrap {
@@ -67,7 +70,11 @@
     display: flex; align-items: center; gap: 26px;
     font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.04em; color: var(--muted);
   }
-  nav.links a:hover { color: var(--ink); }
+  nav.links a {
+    padding: 4px 0; border-bottom: 1px solid transparent;
+    transition: color .15s, border-color .15s;
+  }
+  nav.links a:hover { color: var(--ink); border-bottom-color: var(--ink); }
 
   /* Hero */
   section.hero { padding: 84px 0 64px; border-bottom: 1px solid var(--chalk); }
@@ -83,18 +90,19 @@
   .hero h1 {
     font-size: clamp(40px, 5.8vw, 68px);
     font-weight: 800; letter-spacing: -0.042em; line-height: 1.02;
-    max-width: 820px;
+    max-width: 860px;
   }
   .hero-lead {
     margin-top: 24px; font-size: 20px; font-weight: 450;
-    color: var(--muted); max-width: 680px; line-height: 1.48;
+    color: var(--muted); max-width: 760px; line-height: 1.48;
   }
   .hero-actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
   .btn {
-    display: inline-flex; align-items: center; gap: 10px;
-    height: 46px; padding: 0 20px;
-    font-family: var(--mono); font-size: 13px; font-weight: 600; letter-spacing: 0.03em;
-    border: 1px solid var(--ink); transition: background .15s, color .15s;
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 46px; padding: 10px 20px; text-align: center;
+    font-family: var(--mono); font-size: 13px; font-weight: 600; letter-spacing: 0.03em; line-height: 1.3;
+    border: 1px solid var(--ink);
+    transition: background .15s, color .15s, border-color .15s;
   }
   .btn.solid { background: var(--ink); color: #FFFFFF; }
   .btn.solid:hover { background: var(--deep-mawy); border-color: var(--deep-mawy); }
@@ -107,9 +115,8 @@
     display: grid; grid-template-columns: repeat(4, 1fr);
   }
   .spec-cell {
-    padding: 20px 20px 0 0;
+    padding: 20px 20px 0 20px;
     border-right: 1px solid var(--chalk);
-    padding-left: 20px;
   }
   .spec-cell:first-child { padding-left: 0; }
   .spec-cell:last-child { border-right: none; }
@@ -118,7 +125,8 @@
     color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase;
   }
   .spec-cell strong {
-    display: block; margin-top: 6px; font-size: 15px; font-weight: 700; letter-spacing: -0.01em;
+    display: block; margin-top: 6px; font-size: 15px; font-weight: 700;
+    letter-spacing: -0.01em; line-height: 1.35;
   }
 
   /* Section chrome */
@@ -132,9 +140,12 @@
     color: var(--deep-mawy); letter-spacing: 0.08em; text-transform: uppercase;
   }
   .sec-head h2 {
-    font-size: 32px; font-weight: 800; letter-spacing: -0.035em; margin-top: 6px;
+    font-size: 32px; font-weight: 800; letter-spacing: -0.035em; margin-top: 6px; line-height: 1.1;
   }
   .sec-note { font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+
+  /* External links */
+  .ext { display: inline-block; margin-left: 4px; color: var(--muted); transition: transform .15s, color .15s; }
 
   /* Research Catalog Table */
   .catalog {
@@ -153,18 +164,61 @@
     padding: 18px; border-bottom: 1px solid var(--chalk);
     vertical-align: top; font-size: 14.5px;
   }
-  .catalog tr:last-child td { border-bottom: none; }
-  .artifact-name { font-family: var(--mono); font-weight: 600; font-size: 13.5px; color: var(--ink); }
-  .artifact-desc { color: var(--muted); font-size: 13.5px; margin-top: 4px; }
+  .catalog tbody tr:last-child td { border-bottom: none; }
+  .catalog th:nth-child(1), .catalog td:nth-child(1) { width: 38%; }
+  .catalog th:nth-child(2), .catalog td:nth-child(2) { width: 16%; }
+  .catalog th:nth-child(3), .catalog td:nth-child(3) { width: 26%; }
+  .catalog th:nth-child(4), .catalog td:nth-child(4) { width: 20%; }
+  .artifact-name { font-family: var(--mono); font-weight: 600; font-size: 13.5px; color: var(--ink); line-height: 1.45; }
+  .artifact-link {
+    display: inline; color: var(--ink);
+    text-decoration: underline; text-decoration-color: var(--chalk); text-decoration-thickness: 1px;
+    text-underline-offset: 4px; overflow-wrap: anywhere;
+    transition: color .15s, text-decoration-color .15s;
+  }
+  .artifact-link .ext { margin-left: 5px; }
+  .artifact-link:hover, .artifact-link:focus-visible { color: var(--deep-mawy); text-decoration-color: var(--deep-mawy); }
+  .artifact-link:hover .ext, .artifact-link:focus-visible .ext { color: var(--deep-mawy); transform: translate(2px, -2px); }
+  .artifact-alt { margin-top: 6px; font-family: var(--mono); font-size: 12px; color: var(--muted); line-height: 1.5; overflow-wrap: anywhere; }
+  .artifact-alt .artifact-link { font-size: 12px; }
+  .artifact-desc { color: var(--muted); font-size: 13.5px; margin-top: 8px; line-height: 1.5; }
+  .artifact-desc code { font-family: var(--mono); font-size: 12.5px; color: var(--ink); }
   .pill {
     display: inline-block; padding: 3px 8px;
     font-family: var(--mono); font-size: 11px; font-weight: 600;
-    border: 1px solid var(--chalk); background: var(--paper); color: var(--ink);
+    border: 1px solid var(--chalk); background: var(--paper); color: var(--ink); white-space: nowrap;
   }
-  .pill.blue { border-color: var(--mawy-blue); color: var(--deep-mawy); background: rgba(22,184,243,0.08); }
-  .metric { font-family: var(--mono); font-weight: 600; font-size: 13.5px; }
+  .pill.blue { border-color: var(--mawy-blue); color: var(--deep-mawy); background: var(--surface); }
+  .metric { font-family: var(--mono); font-weight: 600; font-size: 13.5px; line-height: 1.55; }
+  .metric-sub { display: block; color: var(--muted); font-weight: 400; font-size: 12px; }
+
+  .catalog-foot {
+    margin-top: -1px; border: 1px solid var(--chalk); background: #FAFAFC;
+    padding: 14px 18px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px 24px; flex-wrap: wrap;
+    font-family: var(--mono); font-size: 12px;
+  }
+  .catalog-foot-label { color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+  .catalog-foot-links { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 18px; }
+  .ext-link {
+    color: var(--ink); text-decoration: underline; text-decoration-color: var(--chalk); text-underline-offset: 4px;
+    transition: color .15s, text-decoration-color .15s;
+  }
+  .ext-link:hover, .ext-link:focus-visible { color: var(--deep-mawy); text-decoration-color: var(--deep-mawy); }
+  .ext-link:hover .ext, .ext-link:focus-visible .ext { color: var(--deep-mawy); transform: translate(2px, -2px); }
 
   /* Flagship Product: Sesim (strictly isolated Ink Black + Mint) */
+  #sesim {
+    --sesim-mint: #8FE3B0;
+    --sesim-mint-hi: #BDFFE0;
+    background: #000000;
+    color: #F5F5F7;
+    border-bottom: none;
+  }
+  #sesim :focus-visible { outline-color: var(--sesim-mint); }
+  #sesim .sec-num { color: var(--sesim-mint); }
+  #sesim .sec-head h2 { color: #FFFFFF; }
+  #sesim .sec-note { color: #8B93A1; }
   .sesim-card {
     background: #000000; color: #F5F5F7;
     display: grid; grid-template-columns: 1.25fr 0.85fr;
@@ -179,84 +233,178 @@
     color: var(--sesim-mint); text-transform: uppercase;
   }
   .sesim-head { display: flex; align-items: center; gap: 18px; margin-top: 14px; }
-  .sesim-head svg { width: 58px; height: 58px; flex: none; }
-  .sesim-head h3 { font-size: 42px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
-  .sesim-copy p { font-size: 17px; color: #B4BAC4; line-height: 1.55; max-width: 520px; }
-  .sesim-meta {
-    display: flex; flex-wrap: wrap; gap: 20px;
-    font-family: var(--mono); font-size: 12px; color: #8B93A1;
-    border-top: 1px solid #1C2026; padding-top: 20px;
-  }
+  .sesim-mark { display: inline-flex; width: 58px; height: 58px; flex: none; }
+  .sesim-mark > svg { width: 100%; height: 100%; display: block; }
+  .sesim-head h3 { font-size: 42px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: #FFFFFF; }
+  .sesim-body { margin-top: 20px; }
+  .sesim-copy p { font-size: 16.5px; color: #B4BAC4; line-height: 1.55; max-width: 560px; }
+  .sesim-copy p + p { margin-top: 14px; }
+  .sesim-copy p strong { color: #F5F5F7; font-weight: 600; }
   .sesim-cta {
-    display: inline-flex; align-items: center; gap: 10px;
-    height: 46px; padding: 0 22px; width: fit-content;
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 46px; padding: 10px 22px;
     background: var(--sesim-mint); color: #000000;
-    font-family: var(--mono); font-size: 13px; font-weight: 700;
+    font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: 0.02em;
+    transition: background .15s;
+  }
+  .sesim-cta:hover { background: var(--sesim-mint-hi); }
+  .sesim-meta {
+    display: flex; flex-wrap: wrap; gap: 8px 20px;
+    font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.03em; color: #8B93A1;
+    border-top: 1px solid #1C2026; padding-top: 20px; margin-top: 24px;
   }
   .sesim-stage {
     border-left: 1px solid #1C2026;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 40px; gap: 14px; color: #FFFFFF;
+    padding: 36px 28px; gap: 14px; color: #FFFFFF; background: #000000;
   }
-  .sesim-stage canvas { width: 210px; height: 210px; display: block; }
-  .sesim-stage span {
+  .orb-wrap { width: 210px; height: 210px; flex: none; }
+  .orb-wrap canvas { width: 100%; height: 100%; display: block; }
+  .orb-caption {
     font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em;
-    color: #6B7280; text-transform: uppercase;
+    color: #8B93A1; text-transform: uppercase; text-align: center;
   }
+  .orb-controls {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+    width: 100%; max-width: 280px; margin-top: 4px;
+  }
+  .orb-btn {
+    min-height: 38px; padding: 8px 10px;
+    border: 1px solid #2A3038; background: #000000; color: #B4BAC4;
+    font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: 0.03em;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .orb-btn:hover { border-color: var(--sesim-mint); color: #FFFFFF; }
+  .orb-btn[aria-pressed="true"] { background: var(--sesim-mint); border-color: var(--sesim-mint); color: #000000; }
 
-  /* Principles */
+  /* Principles & Contribute grids */
   .principles {
     display: grid; grid-template-columns: repeat(3, 1fr);
     border: 1px solid var(--chalk); background: var(--surface);
   }
-  .pr-col { padding: 32px; border-right: 1px solid var(--chalk); }
+  .pr-col { padding: 32px; border-right: 1px solid var(--chalk); display: flex; flex-direction: column; }
   .pr-col:last-child { border-right: none; }
   .pr-col .n {
     font-family: var(--mono); font-size: 12px; font-weight: 600;
     color: var(--deep-mawy); margin-bottom: 14px;
   }
-  .pr-col h3 { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
+  .pr-col h3 { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; line-height: 1.2; }
   .pr-col p { font-size: 14.5px; color: var(--muted); line-height: 1.55; }
+  .card-links {
+    margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--chalk);
+    display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
+  }
+  .card-links a {
+    font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: 0.01em;
+    color: var(--ink); text-decoration: underline; text-decoration-color: var(--chalk); text-underline-offset: 4px;
+    overflow-wrap: anywhere; transition: color .15s, text-decoration-color .15s;
+  }
+  .card-links a:hover, .card-links a:focus-visible { color: var(--deep-mawy); text-decoration-color: var(--deep-mawy); }
+  .card-links a:hover .ext, .card-links a:focus-visible .ext { color: var(--deep-mawy); transform: translate(2px, -2px); }
 
   /* Footer */
   footer.site-ftr { padding: 36px 0 48px; }
   footer.site-ftr .wrap {
-    display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+    display: flex; flex-direction: column; gap: 18px;
     font-family: var(--mono); font-size: 12px; color: var(--muted);
   }
-  .ftr-links { display: inline-flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-  .ftr-links a:hover { color: var(--deep-mawy); text-decoration: underline; text-underline-offset: 3px; }
+  .ftr-top { display: flex; align-items: center; justify-content: space-between; gap: 10px 24px; flex-wrap: wrap; }
   .ftr-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 700; }
-  .ftr-tile { width: 12px; height: 12px; background: var(--mawy-blue); }
+  .ftr-tile { width: 12px; height: 12px; background: var(--mawy-blue); flex: none; }
+  .ftr-note { color: var(--muted); }
+  .ftr-links { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 22px; }
+  .ftr-links a {
+    color: var(--muted); padding: 2px 0; border-bottom: 1px solid transparent;
+    transition: color .15s, border-color .15s;
+  }
+  .ftr-links a:hover { color: var(--deep-mawy); border-bottom-color: var(--deep-mawy); }
 
+  @media (max-width: 900px) {
+    .sesim-card { grid-template-columns: 1fr; }
+    .sesim-stage { border-left: none; border-top: 1px solid #1C2026; }
+    .sesim-copy { padding: 40px; }
+  }
   @media (max-width: 840px) {
     .hero-grid { grid-template-columns: 1fr; gap: 24px; }
     .hero-tile { width: 72px; height: 72px; }
-    .spec-strip { grid-template-columns: repeat(2, 1fr); gap: 18px 0; }
-    .spec-cell:nth-child(2) { border-right: none; }
-    .sesim-card { grid-template-columns: 1fr; }
-    .sesim-stage { border-left: none; border-top: 1px solid #1C2026; }
+    .spec-strip { grid-template-columns: repeat(2, 1fr); }
+    .spec-cell { padding: 16px 16px 0 16px; }
+    .spec-cell:nth-child(odd) { padding-left: 0; }
+    .spec-cell:nth-child(even) { border-right: none; }
+    .spec-cell:nth-child(n+3) { border-top: 1px solid var(--chalk); margin-top: 16px; }
     .principles { grid-template-columns: 1fr; }
     .pr-col { border-right: none; border-bottom: 1px solid var(--chalk); }
     .pr-col:last-child { border-bottom: none; }
-    .catalog { display: block; overflow-x: auto; }
-    nav.links { gap: 14px; font-size: 11.5px; }
+  }
+  @media (max-width: 960px) {
+    .catalog { display: block; background: var(--surface); }
+    .catalog thead {
+      position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: hidden;
+      clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+    }
+    .catalog thead tr { display: block; width: 1px; height: 1px; padding: 0; border: 0; overflow: hidden; }
+    .catalog thead th { display: block; width: 1px !important; height: 1px; padding: 0; border: 0; overflow: hidden; }
+    .catalog tbody { display: block; }
+    .catalog tr { display: block; padding: 16px; border-bottom: 1px solid var(--chalk); }
+    .catalog tbody tr:last-child { border-bottom: none; }
+    .catalog td { display: block; width: auto !important; padding: 0; border: none; font-size: 14px; }
+    .catalog td + td { margin-top: 10px; }
+    .catalog td[data-label]::before {
+      content: attr(data-label); display: block; margin-bottom: 3px;
+      font-family: var(--mono); font-size: 10.5px; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+    }
+    .catalog td:first-child { margin-bottom: 12px; }
+    .catalog td:first-child::before { display: none; }
+    .catalog-foot { flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px 16px; }
+  }
+  @media (max-width: 720px) {
+    .wrap { padding: 0 20px; }
+    header.nav .wrap { height: auto; min-height: 56px; padding: 12px 20px; flex-wrap: wrap; gap: 8px 16px; }
+    nav.links { width: 100%; gap: 6px 20px; flex-wrap: wrap; font-size: 11.5px; }
+    section.hero { padding: 56px 0 44px; }
+    section.block { padding: 52px 0; }
+    .hero-kicker { font-size: 11px; letter-spacing: 0.07em; margin-bottom: 18px; }
+    .hero-lead { font-size: 18px; margin-top: 18px; }
+    .hero-actions { margin-top: 26px; }
+    .spec-strip { margin-top: 44px; }
+    .spec-cell strong { font-size: 14px; }
+    .sec-head { margin-bottom: 24px; }
+    .sec-head h2 { font-size: 28px; }
+    .sec-note { font-size: 12px; }
+  }
+  @media (max-width: 560px) {
+    .hero h1 { font-size: clamp(34px, 9.6vw, 44px); }
+    .hero-actions { flex-direction: column; align-items: stretch; }
+    .btn { width: 100%; }
+    .pr-col { padding: 24px 20px; }
+    .sesim-copy { padding: 28px 20px; }
+    .sesim-head { gap: 14px; }
+    .sesim-mark { width: 48px; height: 48px; }
+    .sesim-head h3 { font-size: 36px; }
+    .sesim-copy p { font-size: 15.5px; }
+    .sesim-stage { padding: 28px 18px; }
+    .orb-wrap { width: 190px; height: 190px; }
+    .sesim-meta { gap: 8px 14px; font-size: 11px; }
+    .sesim-cta { width: 100%; }
+    footer.site-ftr { padding: 28px 0 36px; }
+    .ftr-links { gap: 8px 16px; }
   }
 </style>
 </head>
-<body>
+<body id="top">
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#">
+    <a class="brand" href="#top">
       <span class="tile-sm" aria-hidden="true"></span>
       <span class="brand-txt">MAWY LABS</span>
     </a>
-    <nav class="links">
+    <nav class="links" aria-label="Primary">
       <a href="#research">Research</a>
+      <a href="#contribute">Contribute</a>
       <a href="#sesim">Sesim</a>
       <a href="#principles">Principles</a>
-      <a href="#contact">Links</a>
     </nav>
   </div>
 </header>
@@ -264,24 +412,24 @@
 <main>
   <section class="hero">
     <div class="wrap">
-      <div class="hero-kicker">Independent AI Research Initiative · Türkmenistan</div>
+      <div class="hero-kicker">Independent, Community-Driven AI Research Initiative · Türkmenistan</div>
       <div class="hero-grid">
         <div class="hero-tile" aria-hidden="true"></div>
         <div>
-          <h1>Open speech and language foundations for Turkmen.</h1>
-          <p class="hero-lead">Mawy Labs builds open-weight speech recognition, expressive text-to-speech, and compact local models engineered for real Turkmen speech and modest hardware.</p>
+          <h1>Open Turkmen speech and language foundations, built in the open.</h1>
+          <p class="hero-lead">Mawy Labs is an independent, community-driven AI research initiative for Turkmenistan. We build open Turkmen speech and language foundations — open-weight recognition, expressive text-to-speech, local models, and rights-cleared datasets — with researchers, engineers, and native speakers.</p>
           <div class="hero-actions">
-            <a class="btn solid" href="#research">Explore Models &amp; Datasets</a>
-            <a class="btn ghost" href="#sesim">Meet Sesim →</a>
+            <a class="btn solid" href="#research">Explore Models, Datasets &amp; Tools</a>
+            <a class="btn ghost" href="#contribute">Contribute to Mawy Labs →</a>
           </div>
         </div>
       </div>
 
       <div class="spec-strip">
-        <div class="spec-cell"><span>Origin</span><strong>Ashgabat / Independent</strong></div>
+        <div class="spec-cell"><span>Initiative</span><strong>Community-Driven · Türkmenistan</strong></div>
         <div class="spec-cell"><span>Focus</span><strong>ASR · TTS · Local LLMs</strong></div>
-        <div class="spec-cell"><span>Methodology</span><strong>Sealed Benchmarks</strong></div>
-        <div class="spec-cell"><span>Ethos</span><strong>Radical Simplification</strong></div>
+        <div class="spec-cell"><span>Standards</span><strong>Sealed Benchmarks &amp; Rights-Cleared Data</strong></div>
+        <div class="spec-cell"><span>Ethos</span><strong>Open Research · Shared Credit</strong></div>
       </div>
     </div>
   </section>
@@ -291,7 +439,7 @@
       <div class="sec-head">
         <div>
           <div class="sec-num">01 / Open Research &amp; Weights</div>
-          <h2>Models &amp; Datasets</h2>
+          <h2>Models, Datasets &amp; Tools</h2>
         </div>
         <div class="sec-note">Evaluated against held-out conversational Turkmen audio</div>
       </div>
@@ -299,51 +447,90 @@
       <table class="catalog">
         <thead>
           <tr>
-            <th>Artifact</th>
-            <th>Category</th>
-            <th>Key Result / Spec</th>
-            <th>Status</th>
+            <th scope="col">Artifact</th>
+            <th scope="col">Category</th>
+            <th scope="col">Key Result / Spec</th>
+            <th scope="col">Status</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>
-              <div class="artifact-name">omniasr-llm-1b-turkmen</div>
+            <td data-label="Artifact">
+              <div class="artifact-name"><a class="artifact-link" href="https://huggingface.co/mawy-labs/omniasr-llm-1b-turkmen" target="_blank" rel="noopener">omniasr-llm-1b-turkmen<span class="ext" aria-hidden="true">↗</span></a></div>
               <div class="artifact-desc">1B multilingual speech-to-text checkpoint fine-tuned on TurkmenSpeech + conversational speech; quantized to 4-bit &amp; INT8 for 4GB GPUs.</div>
             </td>
-            <td><span class="pill blue">ASR</span></td>
-            <td class="metric">38.1% held-out WER<br><span style="color:var(--muted);font-weight:400;font-size:12px">47.0% sealed conv. WER</span></td>
-            <td><span class="pill">Open Weights</span></td>
+            <td data-label="Category"><span class="pill blue">ASR</span></td>
+            <td data-label="Key Result / Spec" class="metric">38.1% held-out WER<span class="metric-sub">47.0% sealed conv. WER</span></td>
+            <td data-label="Status"><span class="pill">Open Weights</span></td>
           </tr>
           <tr>
-            <td>
-              <div class="artifact-name">whisper-base-turkmen-v4</div>
-              <div class="artifact-desc">Low-latency CTranslate2 INT8/FP16 production ASR model (<code>whisper-base-turkmen-v4-ct2</code>) powering real-time voice turns.</div>
+            <td data-label="Artifact">
+              <div class="artifact-name"><a class="artifact-link" href="https://huggingface.co/mawy-labs/whisper-base-turkmen-v4" target="_blank" rel="noopener">whisper-base-turkmen-v4<span class="ext" aria-hidden="true">↗</span></a></div>
+              <div class="artifact-alt">CT2: <a class="artifact-link" href="https://huggingface.co/mawy-labs/whisper-base-turkmen-v4-ct2" target="_blank" rel="noopener">whisper-base-turkmen-v4-ct2<span class="ext" aria-hidden="true">↗</span></a></div>
+              <div class="artifact-desc">Low-latency CTranslate2 INT8/FP16 production ASR model powering real-time voice turns.</div>
             </td>
-            <td><span class="pill blue">ASR</span></td>
-            <td class="metric">CTranslate2 INT8<br><span style="color:var(--muted);font-weight:400;font-size:12px">Real-time on RTX 3050</span></td>
-            <td><span class="pill">Production</span></td>
+            <td data-label="Category"><span class="pill blue">ASR</span></td>
+            <td data-label="Key Result / Spec" class="metric">CTranslate2 INT8<span class="metric-sub">Real-time on RTX 3050</span></td>
+            <td data-label="Status"><span class="pill">Production</span></td>
           </tr>
           <tr>
-            <td>
-              <div class="artifact-name">turkmen-conversational-speech</div>
-              <div class="artifact-desc">Curated natural spoken Turkmen dataset with Silero VAD segmentation and language-ID verification.</div>
+            <td data-label="Artifact">
+              <div class="artifact-name"><a class="artifact-link" href="https://huggingface.co/mawy-labs/whisper-small-turkmen" target="_blank" rel="noopener">whisper-small-turkmen<span class="ext" aria-hidden="true">↗</span></a></div>
+              <div class="artifact-alt">CT2: <a class="artifact-link" href="https://huggingface.co/mawy-labs/whisper-small-turkmen-ct2" target="_blank" rel="noopener">whisper-small-turkmen-ct2<span class="ext" aria-hidden="true">↗</span></a></div>
+              <div class="artifact-desc">OpenAI Whisper Small (244M) fully fine-tuned for Turkmen; the most accurate Whisper release on everyday conversations, podcasts, and social-media clips.</div>
             </td>
-            <td><span class="pill">Dataset</span></td>
-            <td class="metric">28.9 hours<br><span style="color:var(--muted);font-weight:400;font-size:12px">Gated HF release</span></td>
-            <td><span class="pill">Published</span></td>
+            <td data-label="Category"><span class="pill blue">ASR</span></td>
+            <td data-label="Key Result / Spec" class="metric">49.4% conv. WER<span class="metric-sub">27.95% Common Voice WER</span></td>
+            <td data-label="Status"><span class="pill">Open Weights</span></td>
           </tr>
           <tr>
-            <td>
-              <div class="artifact-name">turkmen-tts-studio</div>
-              <div class="artifact-desc">Single-speaker 48 kHz studio corpus + RHVoice FST acoustic QA pipeline targeting Piper VITS &amp; Matcha-TTS.</div>
+            <td data-label="Artifact">
+              <div class="artifact-name"><a class="artifact-link" href="https://huggingface.co/mawy-labs/best-turkmen-tts-model" target="_blank" rel="noopener">best-turkmen-tts-model<span class="ext" aria-hidden="true">↗</span></a></div>
+              <div class="artifact-alt">Demo: <a class="artifact-link" href="https://huggingface.co/spaces/mawy-labs/best-turkmen-tts-demo" target="_blank" rel="noopener">best-turkmen-tts-demo<span class="ext" aria-hidden="true">↗</span></a></div>
+              <div class="artifact-desc">Natural 48 kHz Turkmen text-to-speech derived from Silero V5 Turkic, tuned for warm conversational delivery, cleaner punctuation pauses, and optional RHVoice long-vowel G2P.</div>
             </td>
-            <td><span class="pill blue">TTS</span></td>
-            <td class="metric">1,560 prompts<br><span style="color:var(--muted);font-weight:400;font-size:12px">48 kHz / 24-bit mono</span></td>
-            <td><span class="pill">Active</span></td>
+            <td data-label="Category"><span class="pill blue">TTS</span></td>
+            <td data-label="Key Result / Spec" class="metric">48 kHz native output<span class="metric-sub">Silero V5 · 1.18× pacing</span></td>
+            <td data-label="Status"><span class="pill">Open Weights</span></td>
+          </tr>
+          <tr>
+            <td data-label="Artifact">
+              <div class="artifact-name"><a class="artifact-link" href="https://huggingface.co/mawy-labs/smart-turn-v3.2-turkmen" target="_blank" rel="noopener">smart-turn-v3.2-turkmen<span class="ext" aria-hidden="true">↗</span></a></div>
+              <div class="artifact-desc">Turkmen fine-tune of Pipecat Smart Turn v3.2 for native-audio end-of-turn detection — separating finished thoughts from mid-sentence pauses without needing a transcript.</div>
+            </td>
+            <td data-label="Category"><span class="pill">Turn-Taking</span></td>
+            <td data-label="Key Result / Spec" class="metric">71.18% held-out acc.<span class="metric-sub">8.28 MB INT8 ONNX · 0.783 AUC</span></td>
+            <td data-label="Status"><span class="pill">Open Weights</span></td>
+          </tr>
+          <tr>
+            <td data-label="Artifact">
+              <div class="artifact-name"><a class="artifact-link" href="https://huggingface.co/datasets/mawy-labs/turkmen-conversational-speech" target="_blank" rel="noopener">turkmen-conversational-speech<span class="ext" aria-hidden="true">↗</span></a></div>
+              <div class="artifact-desc">Curated natural spoken Turkmen dataset with Silero VAD segmentation and language-ID verification. Gated on Hugging Face for non-commercial research use only.</div>
+            </td>
+            <td data-label="Category"><span class="pill">Dataset</span></td>
+            <td data-label="Key Result / Spec" class="metric">28.9 hours<span class="metric-sub">Gated · research non-commercial</span></td>
+            <td data-label="Status"><span class="pill">Gated Access</span></td>
+          </tr>
+          <tr>
+            <td data-label="Artifact">
+              <div class="artifact-name"><a class="artifact-link" href="https://github.com/mawy-labs/turkmen-tts-studio" target="_blank" rel="noopener">turkmen-tts-studio<span class="ext" aria-hidden="true">↗</span></a></div>
+              <div class="artifact-desc">Single-speaker 48 kHz studio corpus + RHVoice FST acoustic QA pipeline targeting Piper VITS &amp; Matcha-TTS. Open recording tooling and prompt packs.</div>
+            </td>
+            <td data-label="Category"><span class="pill">Tooling</span></td>
+            <td data-label="Key Result / Spec" class="metric">1,560 prompts<span class="metric-sub">48 kHz / 24-bit mono</span></td>
+            <td data-label="Status"><span class="pill">Active</span></td>
           </tr>
         </tbody>
       </table>
+
+      <div class="catalog-foot">
+        <span class="catalog-foot-label">Full catalog &amp; live demos</span>
+        <div class="catalog-foot-links">
+          <a class="ext-link" href="https://huggingface.co/mawy-labs" target="_blank" rel="noopener">Hugging Face · @mawy-labs<span class="ext" aria-hidden="true">↗</span></a>
+          <a class="ext-link" href="https://github.com/mawy-labs" target="_blank" rel="noopener">GitHub · @mawy-labs<span class="ext" aria-hidden="true">↗</span></a>
+          <a class="ext-link" href="https://huggingface.co/spaces/derkar00/turkmen-asr" target="_blank" rel="noopener">Live ASR demo<span class="ext" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -351,7 +538,7 @@
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <div class="sec-num">02 / Flagship Product</div>
+          <div class="sec-num">02 / First Flagship Product</div>
           <h2>Sesim</h2>
         </div>
         <div class="sec-note">Distinct product identity · Ink Black &amp; Mint</div>
@@ -362,41 +549,75 @@
           <div>
             <div class="sesim-kicker">Turkmen-First Voice Assistant</div>
             <div class="sesim-head">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="Sesim Logo">
-                <defs>
-                  <linearGradient id="sh" gradientUnits="userSpaceOnUse" x1="220" y1="220" x2="740" y2="856" gradientTransform="rotate(-14.5 512 512)">
-                    <stop offset="0" stop-color="#fbfcfd"/>
-                    <stop offset="1" stop-color="#d7d9de"/>
-                  </linearGradient>
-                  <radialGradient id="sd" cx=".36" cy=".32" r=".78">
-                    <stop offset="0" stop-color="#bdffe0"/>
-                    <stop offset=".5" stop-color="#98eabb"/>
-                    <stop offset="1" stop-color="#79c196"/>
-                  </radialGradient>
-                </defs>
-                <rect width="1024" height="1024" rx="224" fill="#000" stroke="#232830" stroke-width="18"/>
-                <g transform="rotate(14.5 512 512)">
-                  <circle cx="539" cy="512" r="44" fill="url(#sd)"/>
-                  <path d="M 484,274 A 280,280 0 0,0 484,834 Z" fill="url(#sh)"/>
-                  <path d="M 540,190 A 280,280 0 0,1 540,750 Z" fill="url(#sh)"/>
-                </g>
-              </svg>
+              <span class="sesim-mark" role="img" aria-label="Sesim logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><defs><linearGradient id="h" gradientUnits="userSpaceOnUse" x1="220" y1="220" x2="740" y2="856" gradientTransform="rotate(-14.5 512 512)"><stop offset="0" stop-color="#fbfcfd"/><stop offset="1" stop-color="#d7d9de"/></linearGradient><radialGradient id="d" cx=".36" cy=".32" r=".78"><stop offset="0" stop-color="#bdffe0"/><stop offset=".5" stop-color="#98eabb"/><stop offset="1" stop-color="#79c196"/></radialGradient></defs><rect width="1024" height="1024" rx="224" fill="#000"/><g transform="rotate(14.5 512 512)"><circle cx="539" cy="512" r="44" fill="url(#d)"/><path d="M 484,274 A 280,280 0 0,0 484,834 Z" fill="url(#h)"/><path d="M 540,190 A 280,280 0 0,1 540,750 Z" fill="url(#h)"/></g></svg>
+</span>
               <h3>SESIM</h3>
             </div>
-            <p style="margin-top:20px">Built directly on Mawy Labs speech research, Sesim listens in natural Turkmen, searches the web, handles reminders and background tasks, and replies aloud with low latency on Android and the web.</p>
+            <div class="sesim-body">
+              <p>Sesim is the initiative's first flagship product: a Turkmen-first voice assistant built directly on Mawy Labs' open Turkmen speech research. It listens in natural Turkmen, searches the web, handles reminders and background tasks, and replies aloud with low latency on Android and the web.</p>
+              <p><strong>Mawy Labs is bigger than any single app.</strong> It is a community-driven AI research initiative — the models, datasets, benchmarks, and standards behind Sesim stay open for everyone to use, inspect, and improve.</p>
+            </div>
           </div>
           <div>
             <a class="sesim-cta" id="sesimLink" href="https://sesim.online" target="_blank" rel="noopener">Open sesim.online →</a>
-            <div class="sesim-meta" style="margin-top:24px">
+            <div class="sesim-meta">
               <span>ANDROID + WEB</span>
               <span>REAL-TIME TURKMEN VOICE</span>
               <span>LOW-BANDWIDTH READY</span>
             </div>
           </div>
         </div>
-        <div class="sesim-stage">
-          <canvas id="siteSesimOrb" width="420" height="420"></canvas>
-          <span>Native 2.5D Satin Orb</span>
+        <div class="sesim-stage" data-orb-state="idle">
+          <div class="orb-wrap"><canvas id="siteSesimOrb" width="420" height="420" role="img" aria-label="Live Sesim orb preview"></canvas></div>
+          <span class="orb-caption">Native 2.5D Satin Orb · Live Canvas</span>
+          <div class="orb-controls" role="group" aria-label="Sesim orb state preview">
+            <button type="button" class="orb-btn" data-orb-state="idle" aria-pressed="true">Idle</button>
+            <button type="button" class="orb-btn" data-orb-state="listening" aria-pressed="false">Listening</button>
+            <button type="button" class="orb-btn" data-orb-state="thinking" aria-pressed="false">Thinking</button>
+            <button type="button" class="orb-btn" data-orb-state="speaking" aria-pressed="false">Speaking</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contribute">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-num">03 / Open Participation</div>
+          <h2>Contribute &amp; Collaborate</h2>
+        </div>
+        <div class="sec-note">Open to engineers, researchers, and native Turkmen speakers</div>
+      </div>
+
+      <div class="principles">
+        <div class="pr-col">
+          <div class="n">01 //</div>
+          <h3>Developers &amp; Engineers</h3>
+          <p>Build tooling, quantization, evaluation scripts, and reproducible pipelines for open Turkmen speech. Pick up a scoped task, review a PR, or open your own — contributions of every size count.</p>
+          <div class="card-links">
+            <a href="https://github.com/mawy-labs/turkmen-tts-studio/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22" target="_blank" rel="noopener">Good first issues<span class="ext" aria-hidden="true">↗</span></a>
+            <a href="https://github.com/mawy-labs" target="_blank" rel="noopener">GitHub organization<span class="ext" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="pr-col">
+          <div class="n">02 //</div>
+          <h3>Researchers</h3>
+          <p>Work with our open weights, reproduce and challenge sealed evaluations, and share findings. Help keep benchmarks honest and comparable across Turkmen speech and language research.</p>
+          <div class="card-links">
+            <a href="https://github.com/mawy-labs/.github/blob/main/RESEARCH_STANDARDS.md" target="_blank" rel="noopener">RESEARCH_STANDARDS.md<span class="ext" aria-hidden="true">↗</span></a>
+            <a href="https://github.com/orgs/mawy-labs/discussions" target="_blank" rel="noopener">GitHub Discussions<span class="ext" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="pr-col">
+          <div class="n">03 //</div>
+          <h3>Native Turkmen Speakers</h3>
+          <p>No code needed. Review prompts and transcripts, check pronunciation and natural phrasing, and share voice and dialect feedback so our models reflect how Turkmen is actually spoken.</p>
+          <div class="card-links">
+            <a href="https://github.com/mawy-labs/turkmen-tts-studio/issues?q=is%3Aissue+is%3Aopen+label%3Aturkmen-language" target="_blank" rel="noopener">Turkmen-language issues<span class="ext" aria-hidden="true">↗</span></a>
+            <a href="https://github.com/orgs/mawy-labs/discussions" target="_blank" rel="noopener">GitHub Discussions<span class="ext" aria-hidden="true">↗</span></a>
+          </div>
         </div>
       </div>
     </div>
@@ -406,55 +627,92 @@
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <div class="sec-num">03 / Engineering Philosophy</div>
-          <h2>Truth through radical simplification</h2>
+          <div class="sec-num">04 / Research Principles</div>
+          <h2>Research Principles</h2>
         </div>
+        <div class="sec-note">How we work in the open</div>
       </div>
 
       <div class="principles">
         <div class="pr-col">
           <div class="n">01 //</div>
-          <h3>Sealed Benchmarks Only</h3>
-          <p>Every ASR and TTS checkpoint is judged on held-out conversational Turkmen audio—never cherry-picked studio demos.</p>
+          <h3>Sealed Benchmarks</h3>
+          <p>Every ASR, TTS, and turn-detection model is judged on held-out conversational Turkmen audio — never cherry-picked studio demos. Evaluation data and scoring rules are documented so anyone can reproduce or challenge a result.</p>
+          <div class="card-links">
+            <a href="https://github.com/mawy-labs/.github/blob/main/RESEARCH_STANDARDS.md" target="_blank" rel="noopener">RESEARCH_STANDARDS.md<span class="ext" aria-hidden="true">↗</span></a>
+          </div>
         </div>
         <div class="pr-col">
           <div class="n">02 //</div>
-          <h3>Hardware Resourcefulness</h3>
-          <p>Models should run where people actually live and work: quantized INT8/4-bit runtimes tuned for consumer laptops, phones, and constrained links.</p>
+          <h3>Rights-Cleared Open Data</h3>
+          <p>Datasets are released only with documented rights, consent, provenance, and clear licenses. Gated and non-commercial sources stay clearly labeled so speakers and creators remain in control.</p>
+          <div class="card-links">
+            <a href="https://github.com/mawy-labs/.github/blob/main/DATA_RIGHTS.md" target="_blank" rel="noopener">DATA_RIGHTS.md<span class="ext" aria-hidden="true">↗</span></a>
+          </div>
         </div>
         <div class="pr-col">
           <div class="n">03 //</div>
-          <h3>Open Foundations</h3>
-          <p>Clean datasets, reproducible pipelines, and openly inspectable weights give Turkmen-language software a durable floor to build on.</p>
+          <h3>Shared Contributor Credit</h3>
+          <p>Engineers, researchers, and native Turkmen speakers are credited for the work they contribute. Open foundations are built by a community — not a single company or app.</p>
+          <div class="card-links">
+            <a href="https://github.com/mawy-labs/.github/blob/main/CONTRIBUTORS.md" target="_blank" rel="noopener">CONTRIBUTORS.md<span class="ext" aria-hidden="true">↗</span></a>
+          </div>
         </div>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="site-ftr" id="contact">
+<footer class="site-ftr">
   <div class="wrap">
-    <span class="ftr-brand"><span class="ftr-tile" aria-hidden="true"></span>MAWY LABS · 2026</span>
-    <span class="ftr-links">
-      <a href="https://github.com/mawy-labs" target="_blank" rel="noopener">GITHUB</a>
-      <span>·</span>
-      <a href="https://huggingface.co/mawy-labs" target="_blank" rel="noopener">HUGGING FACE</a>
-      <span>·</span>
-      <a href="https://sesim.online" target="_blank" rel="noopener">SESIM.ONLINE</a>
-      <span>·</span>
-      <a href="mailto:hello@mawylabs.com">HELLO@MAWYLABS.COM</a>
-    </span>
+    <div class="ftr-top">
+      <span class="ftr-brand"><span class="ftr-tile" aria-hidden="true"></span>MAWY LABS · 2026</span>
+      <span class="ftr-note">Independent, community-driven AI research initiative · Türkmenistan</span>
+    </div>
+    <nav class="ftr-links" aria-label="Mawy Labs links">
+      <a href="https://mawylabs.com/" target="_blank" rel="noopener">MAWYLABS.COM</a>
+      <a href="https://github.com/mawy-labs" target="_blank" rel="noopener">GITHUB @MAWY-LABS</a>
+      <a href="https://huggingface.co/mawy-labs" target="_blank" rel="noopener">HUGGING FACE @MAWY-LABS</a>
+      <a href="https://github.com/orgs/mawy-labs/discussions" target="_blank" rel="noopener">DISCUSSIONS</a>
+      <a href="https://sesim.online" target="_blank" rel="noopener">SESIM</a>
+    </nav>
   </div>
 </footer>
 
 <script src="assets/sesim-orb.js"></script>
 <script>
-  const link = document.getElementById('sesimLink');
-  if (link) link.href = 'https://' + 'sesim.online';
-  if (window.SesimOrb) {
-    const orb = window.SesimOrb.mount(document.getElementById('siteSesimOrb'), { mode: 'loop' });
-    orb && orb.start();
+(function () {
+  'use strict';
+  var ORB_STATES = {
+    idle:      { phase: 'listening', muted: true,  paused: false, level: 0 },
+    listening: { phase: 'listening', muted: false, paused: false, level: 0.32 },
+    thinking:  { phase: 'thinking',  muted: false, paused: false, level: 0.12 },
+    speaking:  { phase: 'speaking',  muted: false, paused: false, level: 0.85 }
+  };
+  var canvas = document.getElementById('siteSesimOrb');
+  var stage = document.querySelector('#sesim .sesim-stage');
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('#sesim .orb-btn'));
+  if (window.SesimOrb && canvas) {
+    var orb = window.SesimOrb.mount(canvas, { mode: 'live', startOffset: 3.0 });
+    if (orb) {
+      orb.setState(ORB_STATES.idle);
+      orb.start();
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var name = btn.getAttribute('data-orb-state');
+          var patch = ORB_STATES[name];
+          if (!patch) return;
+          buttons.forEach(function (b) {
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+          if (stage) stage.setAttribute('data-orb-state', name);
+          orb.setState(patch);
+          if (name === 'speaking') orb.setState({ speakingAge: 0 });
+        });
+      });
+    }
   }
+})();
 </script>
 </body>
 </html>
