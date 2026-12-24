@@ -338,7 +338,7 @@
     padding: 24px 28px;
     display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
   }
-  .pilot-copy { max-width: 700px; }
+  .pilot-copy { flex: 1 1 420px; max-width: 700px; }
   .pilot-kicker {
     font-family: var(--mono); font-size: 11.5px; font-weight: 600;
     letter-spacing: 0.08em; text-transform: uppercase; color: var(--deep-mawy);
@@ -346,7 +346,8 @@
   }
   .pilot-callout h3 { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
   .pilot-callout p { font-size: 14px; color: var(--muted); line-height: 1.55; margin-top: 6px; }
-  .pilot-action { flex: none; }
+  .pilot-action { flex: 0 1 auto; }
+  .pilot-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px; }
 
   /* Footer */
   footer.site-ftr { padding: 36px 0 48px; }
@@ -427,7 +428,10 @@
     .btn { width: 100%; }
     .pr-col { padding: 24px 20px; }
     .pilot-callout { padding: 20px; gap: 16px; }
-    .pilot-action { width: 100%; }
+    .pilot-copy { flex: none; width: 100%; max-width: none; }
+    .pilot-action { width: 100%; flex: none; }
+    .pilot-actions { flex-direction: column; align-items: stretch; gap: 10px; }
+    .pilot-actions .btn { width: 100%; }
     .sesim-copy { padding: 28px 20px; }
     .sesim-head { gap: 14px; }
     .sesim-mark { width: 48px; height: 48px; }
@@ -697,10 +701,13 @@
         <div class="pilot-copy">
           <div class="pilot-kicker">Pilot In Progress · MawyBench-ASR v1</div>
           <h3>Help build an open Turkmen speech recognition benchmark.</h3>
-          <p>We are running an invite-only pilot with 5–10 consenting adult Turkmen speakers (targeting 350 public CC BY 4.0 clips + 150 sealed evaluation clips) with blind two-pass human review. Native speakers and independent reviewers can volunteer in GitHub Discussions.</p>
+          <p>We are running an invite-only pilot with 5–10 consenting adult Turkmen speakers (targeting 350 public CC BY 4.0 clips + 150 sealed evaluation clips) with blind two-pass human review. Native Turkmen speakers and independent blind reviewers can volunteer in ~5 minutes — no coding or GitHub account needed. Recording is invite-only after you sign up; no raw audio or leaderboard is published yet.</p>
         </div>
         <div class="pilot-action">
-          <a class="btn ghost" href="https://github.com/orgs/mawy-labs/discussions/1" target="_blank" rel="noopener">Join the Pilot ↗</a>
+          <div class="pilot-actions">
+            <a class="btn solid" href="https://bench.sesim.online" target="_blank" rel="noopener">Join the Pilot ↗</a>
+            <a class="btn ghost" href="https://github.com/orgs/mawy-labs/discussions/1" target="_blank" rel="noopener">Pilot Discussion ↗</a>
+          </div>
         </div>
       </aside>
     </div>
